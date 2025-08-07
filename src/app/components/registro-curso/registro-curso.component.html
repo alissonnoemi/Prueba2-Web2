@@ -1,148 +1,261 @@
-<div class="max-w-md mx-auto mt-8 p-8 bg-pink-100 rounded-xl shadow-lg">
-  <h2 class="text-2xl font-bold text-center text-pink-700 mb-6">
-    Registro de Cursos
-  </h2>
-  <form [formGroup]="registroForm" (ngSubmit)="registrar()" class="space-y-4">
-    <label for="nombre" class="block text-black font-semibold">Nombre del Curso</label>
-    <input
-      type="text"
-      formControlName="nombre"
-      id="nombre"
-      name="nombre"
-      placeholder="Ej: Desarrollo Web con Angular"
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black"
-    />
-    @if (registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched) {
-      <span class="text-red-500 text-sm">El nombre del curso es obligatorio</span>
-    }
+<div class="registro-curso-container">
+  <div class="registro-curso-card">
+    <div class="registro-header">
+      <div class="logo-container">
+        <div class="logo-icon">📚</div>
+      </div>
+      <h2 class="registro-title">Registro de Curso</h2>
+      <p class="registro-subtitle">Completa la información para crear un nuevo curso</p>
+    </div>
 
-    <label for="codigoCurso" class="block text-black font-semibold">Código del Curso</label>
-    <input
-      type="text"
-      formControlName="codigoCuso"
-      id="codigoCurso"
-      name="codigoCurso"
-      placeholder="Ej: ANG001"
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black"
-    />
-    @if (registroForm.get('codigoCuso')?.invalid && registroForm.get('codigoCuso')?.touched) {
-      <span class="text-red-500 text-sm">El código del curso es obligatorio</span>
-    }
+    <form [formGroup]="registroForm" (ngSubmit)="registrar()" class="registro-form">
+      
+      <div class="form-section">
+        <h3 class="section-title">Información Básica</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre" class="form-label">Nombre del Curso</label>
+            <input
+              type="text"
+              formControlName="nombre"
+              id="nombre"
+              name="nombre"
+              placeholder="Ej: Desarrollo Web con Angular"
+              class="form-input"
+              [class.error]="registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched"
+            />
+            @if (registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched) {
+              <div class="error-message">
+                @if (registroForm.get('nombre')?.errors?.['required']) {
+                  El nombre del curso es requerido
+                }
+              </div>
+            }
+          </div>
 
-    <label for="docente" class="block text-black font-semibold">Docente</label>
-    <input
-      type="text"
-      formControlName="docente"
-      id="docente"
-      name="docente"
-      placeholder="Ej: Prof. Juan Pérez"
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black"
-    />
-    @if (registroForm.get('docente')?.invalid && registroForm.get('docente')?.touched) {
-      <span class="text-red-500 text-sm">El nombre del docente es obligatorio</span>
-    }
+          <div class="form-group">
+            <label for="codigoCurso" class="form-label">Código del Curso</label>
+            <input
+              type="text"
+              formControlName="codigoCuso"
+              id="codigoCurso"
+              name="codigoCurso"
+              placeholder="Ej: ANG001"
+              class="form-input"
+              [class.error]="registroForm.get('codigoCuso')?.invalid && registroForm.get('codigoCuso')?.touched"
+            />
+            @if (registroForm.get('codigoCuso')?.invalid && registroForm.get('codigoCuso')?.touched) {
+              <div class="error-message">
+                @if (registroForm.get('codigoCuso')?.errors?.['required']) {
+                  El código del curso es requerido
+                }
+              </div>
+            }
+          </div>
+        </div>
 
-    <label for="fechaInicio" class="block text-black font-semibold">Fecha de Inicio</label>
-    <input
-      type="date"
-      formControlName="fechaInicio"
-      id="fechaInicio"
-      name="fechaInicio"
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black"
-    />
-    @if (registroForm.get('fechaInicio')?.invalid && registroForm.get('fechaInicio')?.touched) {
-      <span class="text-red-500 text-sm">La fecha de inicio es obligatoria</span>
-    }
+        <div class="form-row">
+          <div class="form-group">
+            <label for="docente" class="form-label">Docente Responsable</label>
+            <input
+              type="text"
+              formControlName="docente"
+              id="docente"
+              name="docente"
+              placeholder="Ej: Prof. Juan Pérez"
+              class="form-input"
+              [class.error]="registroForm.get('docente')?.invalid && registroForm.get('docente')?.touched"
+            />
+            @if (registroForm.get('docente')?.invalid && registroForm.get('docente')?.touched) {
+              <div class="error-message">
+                @if (registroForm.get('docente')?.errors?.['required']) {
+                  El nombre del docente es requerido
+                }
+              </div>
+            }
+          </div>
 
-    <label for="fechaFin" class="block text-black font-semibold">Fecha de Fin</label>
-    <input
-      type="date"
-      formControlName="fechaFin"
-      id="fechaFin"
-      name="fechaFin"
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black"
-    />
-    @if (registroForm.get('fechaFin')?.invalid && registroForm.get('fechaFin')?.touched) {
-      <span class="text-red-500 text-sm">La fecha de fin es obligatoria</span>
-    }
+          <div class="form-group">
+            <label for="modalidad" class="form-label">Modalidad</label>
+            <select
+              formControlName="modalidad"
+              id="modalidad"
+              name="modalidad"
+              class="form-select"
+              [class.error]="registroForm.get('modalidad')?.invalid && registroForm.get('modalidad')?.touched"
+            >
+              <option value="">Seleccione una modalidad</option>
+              <option value="presencial">📍 Presencial</option>
+              <option value="virtual">💻 Virtual</option>
+              <option value="hibrida">🔄 Híbrida</option>
+            </select>
+            @if (registroForm.get('modalidad')?.invalid && registroForm.get('modalidad')?.touched) {
+              <div class="error-message">
+                @if (registroForm.get('modalidad')?.errors?.['required']) {
+                  La modalidad es requerida
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3 class="section-title">Fechas y Duración</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fechaInicio" class="form-label">Fecha de Inicio</label>
+            <input
+              type="date"
+              formControlName="fechaInicio"
+              id="fechaInicio"
+              name="fechaInicio"
+              class="form-input"
+              [class.error]="registroForm.get('fechaInicio')?.invalid && registroForm.get('fechaInicio')?.touched"
+            />
+            @if (registroForm.get('fechaInicio')?.invalid && registroForm.get('fechaInicio')?.touched) {
+              <div class="error-message">
+                @if (registroForm.get('fechaInicio')?.errors?.['required']) {
+                  La fecha de inicio es requerida
+                }
+              </div>
+            }
+          </div>
 
-    <label for="duracion" class="block text-black font-semibold">Duración (en horas)</label>
-    <input
-      type="number"
-      formControlName="duracion"
-      id="duracion"
-      name="duracion"
-      placeholder="Ej: 40"
-      min="1"
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black"
-    />
-    @if (registroForm.get('duracion')?.invalid && registroForm.get('duracion')?.touched) {
-      <span class="text-red-500 text-sm">La duración es obligatoria</span>
-    }
+          <div class="form-group">
+            <label for="fechaFin" class="form-label">Fecha de Finalización</label>
+            <input
+              type="date"
+              formControlName="fechaFin"
+              id="fechaFin"
+              name="fechaFin"
+              class="form-input"
+              [class.error]="registroForm.get('fechaFin')?.invalid && registroForm.get('fechaFin')?.touched"
+            />
+            @if (registroForm.get('fechaFin')?.invalid && registroForm.get('fechaFin')?.touched) {
+              <div class="error-message">
+                @if (registroForm.get('fechaFin')?.errors?.['required']) {
+                  La fecha de finalización es requerida
+                }
+              </div>
+            }
+          </div>
+        </div>
 
-    <label for="modalidad" class="block text-black font-semibold">Modalidad</label>
-    <select
-      formControlName="modalidad"
-      id="modalidad"
-      name="modalidad"
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black"
-    >
-      <option value="">Seleccione una modalidad</option>
-      <option value="presencial">Presencial</option>
-      <option value="virtual">Virtual</option>
-      <option value="hibrida">Híbrida</option>
-    </select>
-    @if (registroForm.get('modalidad')?.invalid && registroForm.get('modalidad')?.touched) {
-      <span class="text-red-500 text-sm">La modalidad es obligatoria</span>
-    }
+        <div class="form-row">
+          <div class="form-group">
+            <label for="duracion" class="form-label">Duración (horas académicas)</label>
+            <input
+              type="number"
+              formControlName="duracion"
+              id="duracion"
+              name="duracion"
+              placeholder="Ej: 40"
+              min="1"
+              class="form-input"
+              [class.error]="registroForm.get('duracion')?.invalid && registroForm.get('duracion')?.touched"
+            />
+            @if (registroForm.get('duracion')?.invalid && registroForm.get('duracion')?.touched) {
+              <div class="error-message">
+                @if (registroForm.get('duracion')?.errors?.['required']) {
+                  La duración es requerida
+                }
+              </div>
+            }
+          </div>
 
-    <label for="numeroEstudiantes" class="block text-black font-semibold">Número de Estudiantes</label>
-    <input
-      type="number"
-      formControlName="numeroEstudiantes"
-      id="numeroEstudiantes"
-      name="numeroEstudiantes"
-      placeholder="Ej: 25"
-      min="1"
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black"
-    />
-    @if (registroForm.get('numeroEstudiantes')?.invalid && registroForm.get('numeroEstudiantes')?.touched) {
-      <span class="text-red-500 text-sm">El número de estudiantes es obligatorio y debe ser mayor a 0</span>
-    }
+          <div class="form-group">
+            <label for="numeroEstudiantes" class="form-label">Capacidad Máxima</label>
+            <input
+              type="number"
+              formControlName="numeroEstudiantes"
+              id="numeroEstudiantes"
+              name="numeroEstudiantes"
+              placeholder="Ej: 25"
+              min="1"
+              class="form-input"
+              [class.error]="registroForm.get('numeroEstudiantes')?.invalid && registroForm.get('numeroEstudiantes')?.touched"
+            />
+            @if (registroForm.get('numeroEstudiantes')?.invalid && registroForm.get('numeroEstudiantes')?.touched) {
+              <div class="error-message">
+                @if (registroForm.get('numeroEstudiantes')?.errors?.['required']) {
+                  La capacidad máxima es requerida
+                }
+                @if (registroForm.get('numeroEstudiantes')?.errors?.['min']) {
+                  La capacidad debe ser mayor a 0
+                }
+              </div>
+            }
+          </div>
+        </div>
 
-    <label for="descripcion" class="block text-black font-semibold">Descripción</label>
-    <textarea
-      formControlName="descripcion"
-      id="descripcion"
-      name="descripcion"
-      rows="4"
-      placeholder="Describe el contenido y objetivos del curso..."
-      class="w-full px-4 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white text-black resize-vertical"
-    ></textarea>
-    @if (registroForm.get('descripcion')?.invalid && registroForm.get('descripcion')?.touched) {
-      <span class="text-red-500 text-sm">La descripción es obligatoria</span>
-    }
+        @if(registroForm.get('fechaInicio')?.value && registroForm.get('fechaFin')?.value){
+          <div class="periodo-info">
+            <div class="periodo-icon">📅</div>
+            <div class="periodo-text">
+              <strong>Período del curso:</strong><br>
+              {{registroForm.get('fechaInicio')?.value}} - {{registroForm.get('fechaFin')?.value}}
+            </div>
+          </div>
+        }
+      </div>
 
-    <button
-      type="submit"
-      [disabled]="registroForm.invalid"
-      class="w-full mt-6 bg-pink-400 hover:bg-pink-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-black font-bold py-3 px-8 rounded-lg shadow-md transition duration-300"
-    >
-      Registrar Curso
-    </button>
-  </form>
+      <div class="form-section">
+        <h3 class="section-title">Descripción del Curso</h3>
+        
+        <div class="form-group">
+          <label for="descripcion" class="form-label">Descripción y Objetivos</label>
+          <textarea
+            formControlName="descripcion"
+            id="descripcion"
+            name="descripcion"
+            rows="4"
+            placeholder="Describe el contenido, objetivos y metodología del curso..."
+            class="form-textarea"
+            [class.error]="registroForm.get('descripcion')?.invalid && registroForm.get('descripcion')?.touched"
+          ></textarea>
+          @if (registroForm.get('descripcion')?.invalid && registroForm.get('descripcion')?.touched) {
+            <div class="error-message">
+              @if (registroForm.get('descripcion')?.errors?.['required']) {
+                La descripción del curso es requerida
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary">
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          [disabled]="registroForm.invalid"
+          class="btn-primary"
+        >
+          <span class="btn-text">Registrar Curso</span>
+          <div class="btn-icon">✓</div>
+        </button>
+      </div>
+    </form>
+
+    <!-- Vista previa con pipes -->
+    @if(registroForm.get('nombre')?.value){
+      <div class="preview-section">
+        <h3 class="preview-title">Vista Previa</h3>
+        <div class="preview-item">
+          <strong>Nombre del curso:</strong> {{registroForm.get('nombre')?.value | nombre}}
+        </div>
+      </div>
+    }
+    
+    @if(registroForm.get('duracion')?.value){
+      <div class="preview-section">
+        <div class="preview-item">
+          <strong>Duración estimada:</strong> {{registroForm.get('duracion')?.value | duracion}}
+        </div>
+      </div>
+    }
+  </div>
 </div>
-
-@if(registroForm.get('duracion')?.value){
-  <div class="text-sm mt-4 text-blue-800 flex justify-center">
-    Duración: {{registroForm.get('duracion')?.value | duracion}}
-  </div>
-}
-
-@if(registroForm.get('fechaInicio')?.value && registroForm.get('fechaFin')?.value){
-  <div class="text-sm mt-2 text-blue-800 flex justify-center">
-    Período: {{registroForm.get('fechaInicio')?.value}} - {{registroForm.get('fechaFin')?.value}}
-  </div>
-}
-
-

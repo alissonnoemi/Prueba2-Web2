@@ -1,4 +1,37 @@
 {
-    "users":[],
-    "cursos":[]
+  "users": [
+    {
+      "id": "0cae",
+      "nombre": "Noemi Sandoval",
+      "email": "alissonnoemiguapulemasandoval@gmail.com",
+      "password": "123456",
+      "profesion": "Desarrollador",
+      "fecha": "2006-02-15",
+      "fechaRegistro": "2025-08-07T14:49:08.988Z"
+    },
+    {
+      "id": "7fa6",
+      "nombre": "Dayra Campos",
+      "email": "dayra@gmail.com",
+      "password": "123456",
+      "profesion": "Ingeniera",
+      "fecha": "2002-02-01",
+      "fechaRegistro": "2025-08-07T15:24:18.548Z"
+    }
+  ],
+  "cursos": [
+    {
+      "id": "beb2",
+      "nombre": "Python",
+      "codigoCuso": "PT1021",
+      "docente": "Noemi Sandoval",
+      "fechaInicio": "2025-08-01",
+      "fechaFin": "2025-08-11",
+      "duracion": 50,
+      "modalidad": "virtual",
+      "numeroEstudiantes": 15,
+      "descripcion": "Aprende desde 0",
+      "fechaCreacion": "2025-08-07T14:55:10.356Z"
+    }
+  ]
 }

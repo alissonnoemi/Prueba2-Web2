@@ -1,1 +1,73 @@
-<p>lista-curs works!</p>
+<div class="lista-cursos-container">
+  <div class="lista-header">
+    <h1 class="lista-title">📚 Lista de Cursos</h1>
+    <p class="lista-subtitle">Todos los cursos registrados en el sistema</p>
+  </div>
+
+  @if (cursos.length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📝</div>
+      <h3>No hay cursos registrados</h3>
+      <p>Aún no se han registrado cursos en el sistema.</p>
+    </div>
+  } @else {
+    <div class="cursos-grid">
+      @for (curso of cursos; track curso.id) {
+        <div class="curso-card">
+          <div class="curso-header">
+            <h3 class="curso-nombre">{{ curso.nombre }}</h3>
+            <span class="curso-codigo">{{ curso.codigoCuso }}</span>
+          </div>
+          
+          <div class="curso-info">
+            <div class="info-item">
+              <span class="info-label">👨‍🏫 Docente:</span>
+              <span class="info-value">{{ curso.docente }}</span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">📅 Modalidad:</span>
+              <span class="info-value modalidad" [class]="curso.modalidad">
+                @switch (curso.modalidad) {
+                  @case ('presencial') { 📍 Presencial }
+                  @case ('virtual') { 💻 Virtual }
+                  @case ('hibrida') { 🔄 Híbrida }
+                  @default { {{ curso.modalidad }} }
+                }
+              </span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">⏰ Duración:</span>
+              <span class="info-value">{{ curso.duracion }} horas</span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">👥 Capacidad:</span>
+              <span class="info-value">{{ curso.numeroEstudiantes }} estudiantes</span>
+            </div>
+            
+            <div class="info-item">
+              <span class="info-label">📆 Fechas:</span>
+              <span class="info-value">{{ curso.fechaInicio }} - {{ curso.fechaFin }}</span>
+            </div>
+          </div>
+          
+          <div class="curso-descripcion">
+            <p>{{ curso.descripcion }}</p>
+          </div>
+          
+          @if (curso.fechaCreacion) {
+            <div class="curso-footer">
+              <small class="fecha-creacion">
+                Registrado: {{ curso.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
+              </small>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>
+
+

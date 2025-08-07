@@ -6,8 +6,10 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class DuracionPipe implements PipeTransform {
 
-  transform(value: unknown, ...args: unknown[]): unknown {
-    return null;
+  transform(valor: number): string {
+    const horas = Math.floor(valor / 60);
+    const minutos = valor % 60;
+    return `${horas}h ${minutos}m`;
   }
 
 }

@@ -36,6 +36,8 @@ export class InicioComponent {
     this.router.navigate(['/login']);
   }
 
-
+  contactarSoporte() {
+    this.router.navigate(['/login']);
+  }
 
 }
